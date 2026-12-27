@@ -1,0 +1,107 @@
+{
+  "availability": "Hypothetical full calendar months withheld: 1 primary, 2 sensitivity. Not observed release timestamps or true point-in-time data.",
+  "baseline": "seasonal_naive",
+  "blocked": [
+    "live forecasting",
+    "future target predictions",
+    "point-in-time vintage replay",
+    "national aggregates",
+    "network/station/OD forecasts",
+    "causal inference",
+    "public deployment",
+    "UI/model serving"
+  ],
+  "bootstrap": "Descriptive paired month-block resampling, 1000 draws, seed 20261226; 2.5/97.5 nearest-rank percentiles; not part of model selection or blind confirmatory inference.",
+  "challengers": [
+    "rolling_median4",
+    "xgb_shallow",
+    "xgb_medium"
+  ],
+  "delays_months": [
+    1,
+    2
+  ],
+  "eligible_services": [
+    "bus_rkl",
+    "bus_rpn",
+    "rail_ets",
+    "rail_intercity",
+    "rail_komuter_utara",
+    "rail_lrt_ampang",
+    "rail_lrt_kj",
+    "rail_monorail",
+    "rail_mrt_kajang",
+    "rail_mrt_pjy",
+    "rail_tebrau"
+  ],
+  "excluded_services": {
+    "bus_rkn": "14/365 eligible holdout days: post-14 Dec 2025 operator-exit zero tail held",
+    "rail_komuter": "569/731 training dates; first published 2023-09-10",
+    "rail_lrt_shah_alam": "0 training, 0 validation, 155/365 eligible holdout dates including 33 opening/promotion days; 122 comparable dates"
+  },
+  "expiry": "Research results refer only to exact captured 2026-12-26 input and locked protocol/code. Invalid on any input/method change; operational validity none. Later untouched vintage requires separate approval.",
+  "holdout_end": "2026-11-30",
+  "holdout_primary_min_relative_wape_improvement_percent": 2.0,
+  "holdout_secondary_max_relative_wape_deterioration_percent": 0.0,
+  "holdout_start": "2025-12-01",
+  "holiday_labels": "Two verified examples only: 2026-08-31 and 2026-09-16. Other days are not labelled; not a nonholiday control.",
+  "issue": "Month-end before target month, fixed next-calendar-month block",
+  "label": "Retrospective backtest using latest revised data",
+  "methods": [
+    "seasonal_naive",
+    "rolling_median4",
+    "xgb_shallow",
+    "xgb_medium"
+  ],
+  "rolling_median4": "Median of latest four eligible observations of target weekday at or before permitted cutoff; no shorter fallback",
+  "seasonal_naive": "Most recent eligible observation on target weekday at or before permitted cutoff; repeated within target month",
+  "selection": "Per service choose the lowest primary validation WAPE among the three predeclared challengers, tie-break median then shallow then medium. Nominate only with complete shared validation sample and >=2% improvement versus seasonal_naive; otherwise nominate incumbent. Freeze model hashes, parameters and nominees before holdout targets are read. Confirm only the nominated challenger on primary holdout >=2% improvement and secondary delay=2 no deterioration with full common coverage. Otherwise retain incumbent. No alternative model switch or retuning using holdout.",
+  "train_end": "2025-03-31",
+  "train_start": "2023-04-01",
+  "validation_end": "2025-11-30",
+  "validation_primary_min_relative_wape_improvement_percent": 2.0,
+  "validation_start": "2025-04-01",
+  "xgb_common": {
+    "colsample_bytree": 1.0,
+    "device": "cpu",
+    "nthread": 1,
+    "objective": "reg:squarederror",
+    "seed": 20261226,
+    "subsample": 1.0,
+    "tree_method": "hist",
+    "verbosity": 0
+  },
+  "xgb_configs": {
+    "xgb_medium": {
+      "eta": 0.05,
+      "lambda": 5,
+      "max_depth": 3,
+      "min_child_weight": 10,
+      "num_boost_round": 140
+    },
+    "xgb_shallow": {
+      "eta": 0.05,
+      "lambda": 5,
+      "max_depth": 2,
+      "min_child_weight": 8,
+      "num_boost_round": 100
+    }
+  },
+  "xgb_features": [
+    "last_weekday_1_over_median4",
+    "last_weekday_2_over_median4",
+    "last_weekday_3_over_median4",
+    "last_weekday_4_over_median4",
+    "trailing_mean7_over_median4",
+    "trailing_mean28_over_median4",
+    "log1p_median4",
+    "weekday_sin",
+    "weekday_cos",
+    "month_sin",
+    "month_cos",
+    "horizon_day",
+    "information_gap_days",
+    "last_same_weekday_gap_days"
+  ],
+  "xgboost": "Official PyPI pinned 3.3.0 ARM64, native CPU hist core API; two bounded configurations trained only on actual target dates within original training split and at/before the first validation issue information cutoff. Fixed model per service and delay across validation and holdout; no retraining on validation/test. Features adapt only from the allowed cutoff. Objective regression of actual/rolling-median4 ratio; nonnegative prediction. No sklearn or cloud."
+}

@@ -1,0 +1,62 @@
+{
+  "candidate_research_retention": {
+    "rolling_median4": 4,
+    "seasonal_naive": 0,
+    "xgb_medium": 4,
+    "xgb_shallow": 3
+  },
+  "common_target_groups": 13398,
+  "completed_utc": "2026-12-26T17:55:52.265849+00:00",
+  "cpu_refit_model_hashes_exact": 44,
+  "dashboard_health_after": {
+    "data_as_of": "2026-12-25",
+    "gate1": "FAIL",
+    "read_only": true,
+    "snapshot_utc": "2026-12-26T15:51:54Z",
+    "status": "READY",
+    "version": "v2.0.0-da3cb4a98e67ec1c"
+  },
+  "eligible_services": 11,
+  "expiry": "Research results refer only to exact captured 2026-12-26 input and locked protocol/code. Invalid on any input/method change; operational validity none. Later untouched vintage requires separate approval.",
+  "forecast_api_blocked": true,
+  "frontend_changes": false,
+  "future_predictions": false,
+  "gate": 5,
+  "held_services": 3,
+  "historical_vintages_available": false,
+  "holdout_rows": 32120,
+  "independent_prediction_rows": 53592,
+  "independent_segment_metrics": 9944,
+  "live_forecasts": false,
+  "operational_forecast_validity": "NONE",
+  "phase1_full_scope": "FAIL",
+  "phase2_narrow_scope": "PASS",
+  "phase3_narrow_scope": "PASS",
+  "phase4_narrow_scope": "PASS",
+  "phase6_authorized": false,
+  "previous_checksum_entries_verified": 107,
+  "prior_gate_hashes_preserved": {
+    "audit/gate1.json": "200c55ff4c833489a158acac2a4e16f741e8a4ce87f37347742f1aa968ab30cb",
+    "audit/phase2/gate2.json": "0dc4ed252bb334afaecefa4dd65c15cb98a9bd8a3a887f10fc06255734c3f628",
+    "audit/phase3/gate3.json": "1c0e7c6e049920fb0a6e19758c43fd5ea4ffcce81c93d75593402ab751d4a3b7",
+    "audit/phase4/gate4.json": "71a8ed5a10df4c8f8aae806ff05d5bd4fe88792daf673120859d6da4a5d9012e",
+    "data/derived/current.json": "20b71870e29353cd814aee9e968d56f3420d98ce44d9a9e0ce97d4e94e43992f",
+    "data/derived/v2.0.0-da3cb4a98e67ec1c/manifest.json": "d8f6fb772f7488c09ecedaaa92052a197580a06fd2029ef57c7373607dd6edf7",
+    "data/derived/v2.0.0-da3cb4a98e67ec1c/observatory.duckdb": "564ecf483aa41a8419a5e8433aacf040755efcaaf1347337f962a32f359a49ad"
+  },
+  "public_deployment": false,
+  "raw_refresh": false,
+  "reproduced_core_files": 11,
+  "result": "PASS",
+  "scope": "Retrospective backtest using latest revised data; offline research only",
+  "selection_sha256": "045c740844e36dba8ffc2efdc6a599437bf82a288eb3b72a8cbb0f67f893a036",
+  "source_sha256": "e3dae95ba5346abff1944c64e0577cac3fe3b0bc9611ead9fb627b5362ab1b05",
+  "tests": {
+    "phase1": 22,
+    "phase2": 28,
+    "phase3": 25,
+    "phase4": 8,
+    "phase5": 15
+  },
+  "validation_rows": 21472
+}

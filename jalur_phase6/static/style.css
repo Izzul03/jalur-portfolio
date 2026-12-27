@@ -1,0 +1,38 @@
+/* Phase 6 additive railway atlas subview. */
+.fc-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin:8px 0 20px;border-top:3px solid var(--ink);padding-top:17px}
+.fc-intro h2{font-size:clamp(24px,3vw,42px);line-height:1.05;margin:8px 0;letter-spacing:-.045em}
+.fc-intro p{max-width:70ch;margin:6px 0;color:#52637d}
+.fc-controls{padding:14px 0;border-bottom:1px solid #dbe4f1}
+.fc-controls .field{min-width:110px;max-width:100%}
+.fc-controls select{max-width:100%;min-height:44px}
+.fc-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #bccbdf;background:#fff;margin:12px 0 20px}
+.fc-metrics>div{padding:14px 18px;min-width:0;border-right:1px solid #dbe4f1}
+.fc-metrics>div:last-child{border:0}.fc-metrics strong{display:block;font-size:clamp(24px,3vw,39px);font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:-.05em;color:#164cdd}.fc-metrics small{display:block;color:#52637d;margin-top:6px}.fc-metrics span{font-weight:750}
+.fc-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.fc-actions a,.fc-actions button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:8px 12px;border:1px solid #bccbdf;background:#fff;color:#101e39;font-weight:700;text-decoration:none;cursor:pointer}
+.fc-actions a:focus-visible,.fc-actions button:focus-visible{outline:2px solid #164cdd;outline-offset:3px}
+.fc-provenance dl{display:grid;grid-template-columns:minmax(85px,auto) minmax(0,1fr);gap:6px 15px;overflow-wrap:anywhere}.fc-provenance dd{margin:0;font-family:monospace;font-size:12px}
+.fc-decision-warning{border-left:3px solid #164cdd;padding-left:12px}
+#fc-chart .chart-shell{min-width:0}
+@media(max-width:650px){.fc-intro{display:block;margin:6px 0 12px;padding-top:12px}.fc-intro .rail-label{display:inline-block;margin-top:5px}.fc-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fc-controls .field{min-width:0}.fc-controls .service-field{grid-column:1/-1}.fc-controls .field select{width:100%;min-width:0}.fc-controls .primary{width:100%;align-self:end}.fc-metrics>div{padding:10px 7px}.fc-metrics strong{font-size:23px}.fc-metrics small{font-size:11px}.fc-metrics span{font-size:11px}}
+@media print{body:has(#forecast-panel:not([hidden])) .mast,body:has(#forecast-panel:not([hidden])) .nav,body:has(#forecast-panel:not([hidden])) .subnav,body:has(#forecast-panel:not([hidden])) #view-lab>.page-title,#forecast-panel .fc-controls,#forecast-panel .fc-actions,#forecast-panel .chart-actions,#forecast-panel #fc-status{display:none!important}#forecast-panel{color:#101e39}#forecast-panel .workspace-grid{display:block}#forecast-panel .hero-chart,#forecast-panel .editorial,#forecast-panel .fc-provenance{break-inside:avoid}#forecast-panel .fc-intro h2{font-size:25px}#forecast-panel .editorial{padding-top:14px}#forecast-panel .fc-provenance{margin-top:20px}#forecast-panel svg{max-height:260px}}
+/* Make the replay, not a duplicate Service Lab masthead, the primary workspace. */
+#view-lab:has(#forecast-panel:not([hidden]))>.page-title{display:none}
+#view-lab:has(#forecast-panel:not([hidden]))>.subnav{margin-top:16px}
+#fc-options{display:none}
+@media(max-width:650px){
+ #view-lab:has(#forecast-panel:not([hidden]))>.subnav{margin-top:10px;margin-bottom:9px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #view-lab:has(#forecast-panel:not([hidden]))>.subnav button{min-height:44px}
+ .fc-intro{border-top:0;padding:4px 0;margin:4px 0 9px}
+ .fc-intro h2{font-size:26px}.fc-intro p{font-size:13px;line-height:1.45}
+ .fc-intro .rail-label{display:none}
+ #fc-options{display:flex;width:100%;justify-content:space-between;align-items:center;border:1px solid #bccbdf;background:white;min-height:44px;padding:8px 11px;font-weight:700}
+ .fc-collapsed .field:not(.service-field),.fc-collapsed .primary{display:none}
+ .fc-metrics{margin:7px 0 10px}
+ .fc-controls{padding:8px 0;margin:0 0 6px}
+ .fc-metrics small{line-height:1.25}
+}
+@media print{#fc-options{display:none!important}}
+.fc-glossary{font-size:12px;color:#52637d;margin:-12px 0 15px}
+@media(max-width:650px){.fc-metrics strong{font-size:clamp(16px,5vw,22px);letter-spacing:-.02em;overflow-wrap:normal}.fc-glossary{margin:-3px 0 9px;font-size:10px;line-height:1.35}}
+@media(max-width:360px){.fc-metrics>div{padding:9px 5px}.fc-metrics strong{font-size:16px}}

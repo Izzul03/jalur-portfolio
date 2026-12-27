@@ -1,0 +1,110 @@
+{
+  "blocked": [
+    "network totals and rankings",
+    "complete matrix",
+    "historical or inferred geography",
+    "route, occupancy, capacity and congestion inference",
+    "training and forecasts",
+    "UI and deployment"
+  ],
+  "checks": [
+    {
+      "check": "01_provenance",
+      "detail": "48 archived files verified. Gate 1 remains FAIL.",
+      "evidence": [
+        "../gate1.json",
+        "../../data/raw/manifest.json"
+      ],
+      "result": "PASS"
+    },
+    {
+      "check": "02_curated",
+      "detail": "Validated idempotent rebuild, source counts, classifications, support, margins, strict joins and metrics.",
+      "evidence": [
+        "derived_manifest.json",
+        "independent.json",
+        "rebuild.json"
+      ],
+      "result": "PASS"
+    },
+    {
+      "check": "03_restrictions",
+      "detail": "Blocked calculations, unresolved geography, asymmetric support, read-only access and failure paths tested.",
+      "evidence": [
+        "tests.json",
+        "examples.json"
+      ],
+      "result": "PASS"
+    },
+    {
+      "check": "04_test_suites",
+      "detail": "Both suites passed with zero failures or skips.",
+      "evidence": [
+        "tests.json"
+      ],
+      "result": "PASS"
+    },
+    {
+      "check": "05_http_performance",
+      "detail": "21 loopback checks and five workload profiles plus paired requests passed.",
+      "evidence": [
+        "http_checks.json",
+        "performance.json",
+        "openapi.json"
+      ],
+      "result": "PASS"
+    },
+    {
+      "check": "06_disclosure",
+      "detail": "Scope, hold regimes, denominators, warnings and observation cutoffs reviewed.",
+      "evidence": [
+        "../../docs/PHASE_2_METRICS.md",
+        "examples.json"
+      ],
+      "result": "PASS"
+    },
+    {
+      "check": "07_scope",
+      "detail": "Owner-authorized local backend only. No model, UI, hosting or external publication in this work.",
+      "evidence": [
+        "../../docs/PHASE_2_DECISION.md",
+        "../../docs/PHASE_2_ARCHITECTURE.md"
+      ],
+      "result": "PASS"
+    }
+  ],
+  "completed_utc": "2026-12-26T16:41:01+00:00",
+  "counts": {
+    "headline": 40474,
+    "metrics": 8,
+    "od_controls": 421900,
+    "od_editions": 4,
+    "od_ordinary": 24474044,
+    "od_self": 187670,
+    "pair_support": 67284,
+    "quality": 44,
+    "service_months": 1330,
+    "services": 14,
+    "sources": 6,
+    "stage_headline": 2891,
+    "stage_od": 25083614,
+    "stations": 166
+  },
+  "disk": {
+    "active_version_bytes": 2906188,
+    "database_bytes": 2895872,
+    "derived_total_bytes": 11624884,
+    "retained_versions": 4
+  },
+  "gate": 2,
+  "http_checks": 21,
+  "phase1_full_scope": "FAIL",
+  "phase3_authorized": false,
+  "result": "PASS",
+  "scope": "Owner-approved local read-only backend only",
+  "tests": {
+    "phase1": 22,
+    "phase2": 28
+  },
+  "version": "v2.0.0-da3cb4a98e67ec1c"
+}

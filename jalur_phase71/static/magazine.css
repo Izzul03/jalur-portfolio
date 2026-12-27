@@ -1,0 +1,58 @@
+/* Urban Transit Magazine — original decorative illustration, not factual geometry. */
+:root{--mag-night:#0c1934;--mag-rail:#164cdd;--mag-pale:#edf2fa;--mag-lime:#edc45c}
+html{background:#edf2fa}
+.mast{background:var(--mag-night);color:#fff;border-bottom:1px solid #25385e}
+.mast .brand{color:white}.brand small{color:#b4c8f5}
+.mast .mark{background:#164cdd;color:white}
+.mast .edition{color:#bcd1ff}
+.mast .language{background:#182b51;border-color:#5b75a4}
+.mast .language button{color:#fff}.mast .language button[aria-pressed=true]{background:#f5f8ff;color:#101e39}
+.mast .language button:focus-visible,.brand:focus-visible{outline:2px solid #edc45c}
+.nav{background:#fff;box-shadow:0 2px 0 #cbd6e9}
+.nav button[aria-current=page]{background:#e8effe}
+.magazine-hero.page-title{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0;padding:0;border:0;background:var(--mag-night);color:white;min-height:235px;margin-bottom:22px;align-items:stretch}
+.magazine-copy{min-width:0;display:flex;flex-direction:column;justify-content:center;padding:27px 23px 31px 31px;z-index:1}
+.magazine-copy .eyebrow{color:#b6cdff;font-size:11px}
+.magazine-copy .eyebrow b{background:#164cdd;color:white}
+.magazine-copy h1{color:white;font-size:clamp(44px,5vw,74px);line-height:.96;letter-spacing:-.04em;margin:12px 0 9px;max-width:12ch}
+.magazine-copy p{color:#c9d8f8;font-size:14px;max-width:40ch;margin:0}
+.magazine-copy .scope{margin-top:18px;color:#dce9ff;font-size:10px;align-items:center;justify-content:flex-start}
+.magazine-copy .route-symbol{background:transparent;color:#fff;border-color:#7099fc}
+.magazine-illustration{margin:0;position:relative;min-width:0;overflow:hidden;background:#164cdd;display:flex;align-items:stretch}
+.magazine-illustration img{width:100%;height:100%;max-height:292px;object-fit:cover;object-position:50% 58%;display:block}
+.magazine-illustration figcaption{position:absolute;right:12px;bottom:10px;font:700 9px/1.2 var(--mono);letter-spacing:.055em;color:white;background:#0c1934;padding:5px 7px}
+.magazine-line{height:4px;position:absolute;bottom:0;left:0;right:0;display:flex;z-index:2}.magazine-line i{height:4px;flex:1;background:#164cdd}.magazine-line i:nth-child(2){background:#aec7ff}.magazine-line i:nth-child(3){background:#edc45c;flex:.16}.magazine-line i:nth-child(4){background:#164cdd;flex:2}
+.hero-chart{border:1px solid #bbcce5;box-shadow:0 2px 0 #b5c8e6}
+.editorial{border-top:6px solid #164cdd}
+.page-title:not(.magazine-hero){position:relative;border-bottom:3px solid #164cdd}
+.page-title:not(.magazine-hero)::after{content:"";position:absolute;bottom:-3px;right:0;width:46px;height:3px;background:#edc45c}
+.page-title:not(.magazine-hero) .eyebrow b{background:#164cdd;color:white;padding:3px 5px}
+#forecast-panel .fc-intro{border-top:6px solid #164cdd}
+.fc-metrics{border-top:3px solid #164cdd}
+@media(min-width:901px){main{padding-top:18px}.magazine-hero.page-title{min-height:229px;max-height:290px}.magazine-copy h1{max-width:10ch}.magazine-copy .scope{margin-top:14px}.magazine-illustration img{max-height:none}}
+@media(max-width:900px){.magazine-hero.page-title{min-height:200px}.magazine-copy{padding:22px}.magazine-copy h1{font-size:45px}.magazine-copy p{font-size:13px}}
+@media(max-width:580px){
+ .magazine-hero.page-title{grid-template-columns:minmax(0,1fr) minmax(0,.72fr);min-height:184px;max-height:none;margin-bottom:10px}
+ .magazine-copy{padding:12px 5px 16px 12px;justify-content:flex-start}
+ .magazine-copy .eyebrow{font-size:8px;letter-spacing:0;line-height:1.3}
+ .magazine-copy h1{font-size:30px;line-height:1;margin:7px 0 5px;letter-spacing:-.045em}
+ .magazine-copy p{font-size:11px;line-height:1.33;max-width:none}
+ .magazine-copy .scope{font-size:8px;line-height:1.15;margin-top:7px;gap:5px}
+ .magazine-copy .scope .route-symbol{width:22px;height:22px;flex:none}
+ .magazine-illustration img{min-height:100%;object-position:37% 57%;max-height:none}
+ .magazine-illustration figcaption{right:4px;bottom:7px;left:4px;text-align:center;font-size:7px;padding:4px 2px}
+ .magazine-line{height:3px}.magazine-line i{height:3px}
+ .page-title:not(.magazine-hero) h1{font-size:34px}
+}
+@media(max-width:360px){.magazine-copy h1{font-size:27px}.magazine-copy p{font-size:10.4px}.magazine-copy{padding-left:9px}}
+@media print{.skip,.magazine-hero,.magazine-illustration{display:none!important}.hero-chart{box-shadow:none}#forecast-panel .chart-evidence{font-size:10px}}
+/* Desktop editorial hero: bound the grid row, not the content. Keep the caption and capture scope visible. */
+@media(min-width:901px){
+ .magazine-hero.page-title{height:288px;min-height:288px;max-height:none;grid-template-rows:minmax(0,1fr)}
+ .magazine-copy{min-height:0;padding:20px 24px 23px 31px}
+ .magazine-copy h1{font-size:clamp(44px,4.6vw,65px);line-height:.95;margin:9px 0 7px}
+ .magazine-copy .scope{margin-top:12px}
+ .magazine-illustration{min-height:0}
+ .magazine-illustration img{height:100%;width:100%;object-fit:cover;object-position:50% 85%}
+}
+@media(max-width:580px){.magazine-illustration img{object-position:9% 74%}}

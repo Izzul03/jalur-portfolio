@@ -1,0 +1,146 @@
+[
+  {
+    "id": "headline_daily",
+    "source": "ridership_headline",
+    "definition": "Published trips for one service on a civil date",
+    "unit": "trips",
+    "denominator": "One service-day",
+    "grain": "service x date",
+    "allowed_aggregations": [
+      "daily cell",
+      "single-series matched-period sum"
+    ],
+    "coverage_requirement": "Retain nulls and zeros. Flag out-of-scope and partial days.",
+    "caveats": "Use eligible days only for demand. Service boundaries change.",
+    "disallowed_interpretations": [
+      "people",
+      "national total",
+      "cross-service sums"
+    ]
+  },
+  {
+    "id": "headline_change",
+    "source": "ridership_headline",
+    "definition": "100 times (B minus A) divided by A for one service",
+    "unit": "percent",
+    "denominator": "Positive sum of A",
+    "grain": "service x ordered comparison",
+    "allowed_aggregations": [
+      "difference of sums",
+      "percentage change"
+    ],
+    "coverage_requirement": "All calendar days comparable, equal length and weekday mix, A before B, same regime.",
+    "caveats": "Hold opening days, promotions and operator breaks. Holidays are not adjusted.",
+    "disallowed_interpretations": [
+      "causal effect",
+      "imputed baseline",
+      "accuracy"
+    ]
+  },
+  {
+    "id": "reported_coverage",
+    "source": "ridership_headline or ridership_od_rapidrail_daily",
+    "definition": "100 times reported days divided by all requested days",
+    "unit": "percent",
+    "denominator": "Inclusive requested calendar days",
+    "grain": "service or directed pair x window",
+    "allowed_aggregations": [
+      "distinct days"
+    ],
+    "coverage_requirement": "Count numeric reports, including explicit zeros.",
+    "caveats": "For a pair, coverage only describes the published sample.",
+    "disallowed_interpretations": [
+      "network coverage",
+      "operating proof"
+    ]
+  },
+  {
+    "id": "eligible_coverage",
+    "source": "ridership_headline",
+    "definition": "100 times individually eligible days divided by requested days",
+    "unit": "percent",
+    "denominator": "Inclusive requested calendar days",
+    "grain": "service x window",
+    "allowed_aggregations": [
+      "eligible day count"
+    ],
+    "coverage_requirement": "Exclude nulls, pre-opening and post-operator days.",
+    "caveats": "Comparison rules can exclude additional days.",
+    "disallowed_interpretations": [
+      "service reliability",
+      "complete demand"
+    ]
+  },
+  {
+    "id": "od_published",
+    "source": "ridership_od_rapidrail_daily",
+    "definition": "Published ordinary OD sample for one ordered pair",
+    "unit": "trips",
+    "denominator": "One reported pair-day",
+    "grain": "origin x destination x date",
+    "allowed_aggregations": [
+      "daily cell"
+    ],
+    "coverage_requirement": "Only ordinary cells. Absent pairs have no numeric value.",
+    "caveats": "SA and early PYL records are flagged for review. Directions differ.",
+    "disallowed_interpretations": [
+      "network total",
+      "ranking",
+      "route",
+      "occupancy",
+      "congestion"
+    ]
+  },
+  {
+    "id": "strict_mapping",
+    "source": "rapid-rail-kl + ridership_od_rapidrail_daily",
+    "definition": "Share of ordinary trip counts with both endpoint IDs strictly matched to the captured feed",
+    "unit": "percent",
+    "denominator": "All recorded ordinary trips in the edition before regime exclusions",
+    "grain": "edition x GTFS snapshot",
+    "allowed_aggregations": [
+      "ratio of weighted counts"
+    ],
+    "coverage_requirement": "Two eligible literal joins and a positive denominator.",
+    "caveats": "Static identifier overlap only.",
+    "disallowed_interpretations": [
+      "historical geography",
+      "full map"
+    ]
+  },
+  {
+    "id": "strict_station_ids",
+    "source": "rapid-rail-kl + ridership_od_rapidrail_daily",
+    "definition": "Share of the union of observed OD codes passing the strict join",
+    "unit": "percent",
+    "denominator": "Distinct non-A0 OD codes across editions",
+    "grain": "GTFS snapshot",
+    "allowed_aggregations": [
+      "distinct code ratio"
+    ],
+    "coverage_requirement": "Literal ID, name, route and coordinate checks.",
+    "caveats": "Single snapshot, parent relationships unknown.",
+    "disallowed_interpretations": [
+      "station complexes",
+      "verified historical stops"
+    ]
+  },
+  {
+    "id": "rapid_kl_matched",
+    "source": "ridership_headline",
+    "definition": "Two Rapid KL rail services on identical dates, kept separate",
+    "unit": "trips",
+    "denominator": "Same civil date for each service",
+    "grain": "two specified services x date",
+    "allowed_aggregations": [
+      "side-by-side cells"
+    ],
+    "coverage_requirement": "Full comparable window in one stable regime per service",
+    "caveats": "Different service boundaries and line attribution",
+    "disallowed_interpretations": [
+      "merged ridership",
+      "network ranking",
+      "causal effect"
+    ]
+  }
+]

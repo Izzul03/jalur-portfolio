@@ -1,0 +1,21 @@
+<section id="forecast-panel" hidden aria-labelledby="fc-heading">
+  <header class="fc-intro"><div><span class="eyebrow" data-i="fcBadge">RETROSPECTIVE · LATEST REVISED</span><h2 id="fc-heading" data-i="fcHeading">How well did the model replay the past?</h2><p data-i="fcExplanation">Compare recorded trips and frozen historical predictions. No live or future forecast, and no historical publication timestamps.</p></div><span class="rail-label" data-i="fcScope">11 OF 14 SERVICES</span></header>
+  <button id="fc-options" type="button" aria-controls="fc-filters" aria-expanded="false"><span data-i="fcOptions">Replay filters</span><span aria-hidden="true">＋</span></button>
+  <form id="fc-filters" class="controls fc-controls fc-collapsed">
+    <label class="field service-field"><span data-i="service">Service</span><select id="fc-service" required></select></label>
+    <label class="field"><span data-i="fcSplit">Evaluation window</span><select id="fc-split"><option value="holdout" data-i="fcHoldout">Later holdout</option><option value="validation" data-i="fcValidation">Validation</option></select></label>
+    <label class="field"><span data-i="fcDelay">Hypothetical delay</span><select id="fc-delay"><option value="1" data-i="fcDelay1">1 month · primary</option><option value="2" data-i="fcDelay2">2 months · sensitivity</option></select></label>
+    <label class="field"><span data-i="fcModel">Model</span><select id="fc-model"><option value="nominated" data-i="fcNominated">Validation nominee</option><option value="baseline" data-i="fcBaseline">Seasonal naive baseline</option></select></label>
+    <label class="field"><span data-i="fcMonth">Target month</span><select id="fc-month"><option value="all" data-i="all">All</option></select></label>
+    <button class="primary" type="submit" data-i="apply">Apply</button>
+  </form>
+  <div id="fc-status" class="status" role="status"></div>
+  <div id="fc-report" hidden>
+    <div id="fc-metrics" class="fc-metrics"></div><p class="fc-glossary" data-i="fcGlossary">WAPE = total absolute error ÷ total recorded trips × 100. MAE = mean absolute error per target day.</p>
+    <div class="workspace-grid lab-grid">
+      <article class="hero-chart"><div class="chart-title"><div><h2 id="fc-service-title"></h2><p id="fc-period" class="subtle"></p></div><span class="rail-label" data-i="fcTrips">DAILY TRIPS</span></div><div id="fc-chart" class="chart-host"></div><div id="fc-evidence" class="chart-evidence" aria-live="polite"></div><div id="fc-coverage" class="coverage-line"></div></article>
+      <aside class="editorial"><div class="section-kicker"><span>02</span><span data-i="fcDecision">MODEL DECISION</span></div><h2 id="fc-model-title"></h2><div id="fc-decision"></div><div class="fc-actions"><a id="fc-export" class="text-link" data-i="fcExport">Download CSV ↓</a><button type="button" id="fc-print" data-i="fcPrint">Print report</button></div></aside>
+    </div>
+    <section class="section-band fc-provenance"><h2 data-i="fcLimitations">What this evidence can and cannot say</h2><p data-i="fcCaution">The 2026-12-26 latest-revised snapshot is not historical release-vintage data. The delay is an assumption, not an observed publication time. No operational validity, future estimates or causal claim.</p><p data-i="fcBlind">The later holdout was not a blind vintage; prior aggregate quality review existed. Nomination was frozen before reading holdout target rows. A smaller error does not guarantee future performance.</p><details><summary data-i="metadata">Source metadata</summary><dl id="fc-provenance"></dl></details></section>
+  </div>
+</section>

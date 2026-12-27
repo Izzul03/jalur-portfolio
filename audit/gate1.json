@@ -1,0 +1,192 @@
+{
+  "blocked_capabilities": [
+    "National all-mode total",
+    "Full OD matrix and directional rankings",
+    "Historical or complete network map",
+    "Point-in-time forecasting and live use",
+    "Station and OD forecasts",
+    "Route inference and congestion",
+    "UI API and deployment"
+  ],
+  "capabilities": [
+    {
+      "capability": "National overview",
+      "scope": "14 published fields only within individual usable windows. Keep the Kuantan tail and Shah Alam pre-opening values out",
+      "status": "RESTRICTED"
+    },
+    {
+      "capability": "National all-mode total",
+      "scope": "No census or common unique-traveller definition",
+      "status": "BLOCKED"
+    },
+    {
+      "capability": "Rapid KL headline trends",
+      "scope": "Compare each published rail series within stable service periods using the audited headline file",
+      "status": "READY"
+    },
+    {
+      "capability": "Directed OD explorer",
+      "scope": "Published non-self cells with coverage warnings. Hold Shah Alam and pre-launch anomalies from demand interpretation",
+      "status": "RESTRICTED"
+    },
+    {
+      "capability": "Full OD matrix and directional rankings",
+      "scope": "Missing destination codes and asymmetric pair support",
+      "status": "BLOCKED"
+    },
+    {
+      "capability": "Station explorer",
+      "scope": "Show raw codes and side-specific reported support. No station-wide ranking or interchange merges",
+      "status": "RESTRICTED"
+    },
+    {
+      "capability": "Snapshot map",
+      "scope": "Only strict joins as static reference points with date and confidence. BRT excluded",
+      "status": "RESTRICTED"
+    },
+    {
+      "capability": "Historical or complete network map",
+      "scope": "No effective dates and unresolved crosswalk",
+      "status": "BLOCKED"
+    },
+    {
+      "capability": "Anomaly review",
+      "scope": "Descriptive quality checks by service or published cell only",
+      "status": "READY"
+    },
+    {
+      "capability": "Retrospective forecast evaluation",
+      "scope": "11 individual headline targets meet the sample plan subject to release assumptions",
+      "status": "RESTRICTED"
+    },
+    {
+      "capability": "Point-in-time forecasting and live use",
+      "scope": "No vintage history or verified release sequence",
+      "status": "BLOCKED"
+    },
+    {
+      "capability": "Station and OD forecasts",
+      "scope": "Unresolved endpoint coverage and service regimes",
+      "status": "BLOCKED"
+    },
+    {
+      "capability": "Route inference and congestion",
+      "scope": "No path assignment occupancy or capacity evidence",
+      "status": "BLOCKED"
+    },
+    {
+      "capability": "UI API and deployment",
+      "scope": "Outside Phase 1 and awaiting explicit approval",
+      "status": "BLOCKED"
+    }
+  ],
+  "capture_utc": "2026-12-26T15:51:54+00:00",
+  "checks": [
+    {
+      "evidence": "source_registry.csv",
+      "finding": "All six captures tied to published URLs and CC BY 4.0 evidence",
+      "id": "01",
+      "result": "PASS"
+    },
+    {
+      "evidence": "../data/raw/manifest.json",
+      "finding": "Ten read-only source snapshots verified against the pinned capture record",
+      "id": "02",
+      "result": "PASS"
+    },
+    {
+      "evidence": "schema_inventory.json",
+      "finding": "2,891 dates and 25,083,614 OD keys profiled",
+      "id": "03",
+      "result": "PASS"
+    },
+    {
+      "evidence": "od_quality_by_year.csv",
+      "finding": "421,900 station-day checks passed including self. Controls excluded",
+      "id": "04",
+      "result": "PASS"
+    },
+    {
+      "evidence": "mapping_coverage.csv",
+      "finding": "Side-specific coverage measured. All unresolved joins held",
+      "id": "05",
+      "result": "PASS"
+    },
+    {
+      "evidence": "source_registry.csv",
+      "finding": "Publication labels separated from observation dates and UTC retrieval",
+      "id": "06",
+      "result": "PASS"
+    },
+    {
+      "evidence": "forecast_samples.csv",
+      "finding": "11 services meet the retrospective sample plan",
+      "id": "07",
+      "result": "PASS"
+    },
+    {
+      "evidence": "test_results.json",
+      "finding": "22 tests passed. Two complete offline builds compared before publication",
+      "id": "08",
+      "result": "PASS"
+    },
+    {
+      "evidence": "independent_review.json",
+      "finding": "Independent raw SQL and Arrow reductions agree",
+      "id": "09",
+      "result": "PASS"
+    },
+    {
+      "evidence": "capabilities.csv",
+      "finding": "14 capability decisions recorded",
+      "id": "10",
+      "result": "PASS"
+    },
+    {
+      "evidence": "od_prefix_coverage.csv",
+      "finding": "Incomplete published direction support",
+      "id": "OD",
+      "result": "FAIL"
+    },
+    {
+      "evidence": "station_crosswalk.csv",
+      "finding": "Incomplete point joins and no historical station validity",
+      "id": "GEO",
+      "result": "FAIL"
+    },
+    {
+      "evidence": "forecast_readiness.md",
+      "finding": "No point-in-time release history in the captured sources",
+      "id": "TIME",
+      "result": "FAIL"
+    }
+  ],
+  "failed_checks": [
+    "OD",
+    "GEO",
+    "TIME"
+  ],
+  "gate": 1,
+  "observation_through": {
+    "headline": "2026-11-30",
+    "od": "2026-12-25"
+  },
+  "owner_approval": "pending",
+  "phase_2_authorized": false,
+  "reproduction": {
+    "byte_identical": true,
+    "duckdb": "1.4.4",
+    "passes": 2,
+    "pyarrow": "23.0.1",
+    "settings": {
+      "max_temp_directory_size": "1GB",
+      "memory_limit": "800MB",
+      "preserve_insertion_order": false,
+      "threads": 2
+    },
+    "tests_per_pass": 22
+  },
+  "result": "FAIL",
+  "scope": "full proposed analytical scope",
+  "verified_inputs": "02a00da5ec805166cc6b814b76785fcb49547e5875a060ef07235aaad2d2e3d1"
+}

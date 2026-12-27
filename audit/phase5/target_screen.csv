@@ -1,0 +1,15 @@
+service,training_eligible,validation_eligible,holdout_eligible,training_comparable,validation_comparable,holdout_comparable,accepted,reason
+bus_rkl,731,244,365,731,244,365,True,Complete eligible and comparable approved periods
+bus_rkn,731,244,14,731,244,14,False,14/365 eligible holdout days: post-14 Dec 2025 operator-exit zero tail held
+bus_rpn,731,244,365,731,244,365,True,Complete eligible and comparable approved periods
+rail_ets,731,244,365,731,244,365,True,Complete eligible and comparable approved periods
+rail_intercity,731,244,365,731,244,365,True,Complete eligible and comparable approved periods
+rail_komuter,569,244,365,569,244,365,False,569/731 training dates; first published 2023-09-10
+rail_komuter_utara,731,244,365,731,244,365,True,Complete eligible and comparable approved periods
+rail_lrt_ampang,731,244,365,731,244,365,True,Complete eligible and comparable approved periods
+rail_lrt_kj,731,244,365,731,244,365,True,Complete eligible and comparable approved periods
+rail_lrt_shah_alam,0,0,155,0,0,122,False,"0 training, 0 validation, 155/365 eligible holdout dates including 33 opening/promotion days; 122 comparable dates"
+rail_monorail,731,244,365,731,244,365,True,Complete eligible and comparable approved periods
+rail_mrt_kajang,731,244,365,731,244,365,True,Complete eligible and comparable approved periods
+rail_mrt_pjy,731,244,365,731,244,365,True,Complete eligible and comparable approved periods
+rail_tebrau,731,244,365,731,244,365,True,Complete eligible and comparable approved periods

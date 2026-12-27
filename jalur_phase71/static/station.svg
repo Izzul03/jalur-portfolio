@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 530" width="900" height="530" role="presentation">
+ <defs>
+   <clipPath id="scene"><path d="M0 0H900V530H0Z"/></clipPath>
+   <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#a8c3ff" opacity=".34"/></pattern>
+   <pattern id="windows" width="34" height="38" patternUnits="userSpaceOnUse"><path d="M7 7h17v19H7z" fill="#5f87ed"/></pattern>
+ </defs>
+ <g clip-path="url(#scene)">
+  <path fill="#164cdd" d="M0 0H900V530H0Z"/>
+  <circle cx="722" cy="92" r="73" fill="#e0f0ff"/>
+  <path fill="#2052c7" d="M0 271 0 132 37 132 37 95 90 95 90 192 157 192 157 100 217 100 217 154 257 154 257 82 311 82 311 31 358 31 358 180 415 180 415 123 456 123 456 214 537 214 537 93 591 93 591 154 634 154 634 261Z"/>
+  <path fill="#12388e" d="M0 304V224H51V165H100V230H132V150H187V236H218V197H275V267H309V198H345V157H389V250H422V190H453V224H484V276H525V174H557V219H630V304Z"/>
+  <path fill="url(#windows)" d="M50 185H100V223H50ZM132 162H187V236H132ZM310 205H345V260H310ZM537 187H557V262H537Z"/>
+  <path d="M0 264 900 122 900 300 0 365Z" fill="#101e39"/>
+  <path d="M0 264 900 122 900 142 0 282Z" fill="#b6ccff"/>
+  <path d="M0 281 900 146 900 161 0 297Z" fill="#6e98ff"/>
+  <path d="M0 359 900 273V324L0 411Z" fill="#182f66"/>
+  <path d="M89 281 112 278 112 479 89 481ZM262 252 281 248 281 470 262 472ZM544 214 559 211 559 429 544 431ZM769 179 781 177 781 400 769 403Z" fill="#9bb7ff"/>
+  <path d="M93 284 101 283V477L93 478ZM267 252 273 250V468H267ZM550 215 555 214V428H550Z" fill="#e0ecff"/>
+  <path d="M0 411 900 330 900 530H0Z" fill="#132245"/>
+  <path d="M0 446 900 348 900 383 0 501Z" fill="#ebeff9"/>
+  <path d="M0 451 900 353 900 367 0 466Z" fill="#edc45c"/>
+  <path d="M0 463 900 367 900 378 0 481Z" fill="#c49a32"/>
+  <path d="M0 505 900 384M344 530 900 402M701 530 900 424" fill="none" stroke="#526b98" stroke-width="5"/>
+  <path d="M15 516 900 394M355 530 900 414" fill="none" stroke="#d4e1fc" stroke-width="7"/>
+  <path d="M196 530 900 408M528 530 900 420" fill="none" stroke="#0a162e" stroke-width="10"/>
+  <!-- Original generic train, drawn using solid editorial shapes. -->
+  <path d="M94 388 657 292 870 291 887 344 860 389 281 476 138 466 87 429Z" fill="#091830" opacity=".8"/>
+  <path d="M148 263 723 186Q759 183 786 208L848 256 254 364 106 342Z" fill="#d3e0ff"/>
+  <path d="M254 364 848 256V361L254 463Z" fill="#e7efff"/>
+  <path d="M254 378 848 268V294L254 404Z" fill="#164cdd"/>
+  <path d="M254 442 848 340V362L254 463Z" fill="#6f92eb"/>
+  <path d="M254 421 848 318V329L254 432Z" fill="#263c77"/>
+  <path d="M285 326 361 314V377L285 391Z M388 308 465 296V357L388 372Z M491 290 564 278V340L491 353Z M590 272 660 261V321L590 334Z M684 256 746 246V305L684 316Z M769 244 824 235V282L769 292Z" fill="#10244e"/>
+  <path d="M291 330 356 319V350L291 362Z M394 312 460 301V332L394 344Z M497 294 560 283V313L497 325Z M596 276 655 266V295L596 307Z M690 260 742 251V282L690 291Z M775 247 820 240V262L775 272Z" fill="#6f96e7"/>
+  <path d="M372 315V432M476 298V415M574 281V397M672 263V380M755 250V365" stroke="#92aada" stroke-width="3"/>
+  <path d="M148 263Q112 270 99 295L81 361V400Q82 432 116 445L196 466Q230 473 255 452L273 425V344L242 295Q220 264 148 263Z" fill="#dbe7ff"/>
+  <path d="M99 305Q113 283 145 278L204 287Q226 290 239 312L257 351V372L90 348Z" fill="#101e39"/>
+  <path d="M108 306 140 289 197 298Q215 301 224 316L235 342 104 324Z" fill="#648fe8"/>
+  <path d="M92 349 259 373V405L89 380Z" fill="#164cdd"/>
+  <path d="M90 383 259 408V429L235 449Q221 459 200 452L117 432Q94 424 90 407Z" fill="#b9cdfc"/>
+  <path d="M110 392 140 397 135 410 108 405Z M218 408 245 411 240 423 214 421Z" fill="#fff7d6"/>
+  <path d="M151 422 199 431 207 447 142 432Z" fill="#263c77"/>
+  <path d="M96 397 109 400 M244 415 259 416" stroke="#edc45c" stroke-width="6"/>
+  <path d="M271 453 843 354" stroke="#071632" stroke-width="11"/>
+  <path d="M294 454 320 450 316 465 299 468Z M482 423 508 418 504 432 487 436Z M677 391 703 386 699 398 682 402Z M817 368 842 364 840 375 823 378Z" fill="#101e39"/>
+  <!-- Platform sign, generic silhouettes and structural wayfinding. -->
+  <path d="M622 163 823 132 823 181 622 212Z" fill="#071632"/>
+  <path d="M640 176 657 173 657 190 640 193Z" fill="#edc45c"/>
+  <path d="M672 172 790 154M672 182 746 171" stroke="#d9e9ff" stroke-width="5"/>
+  <path d="M819 160H802" stroke="#d9e9ff" stroke-width="3"/>
+  <path d="M792 160 805 150V166Z" fill="#d9e9ff"/>
+  <path d="M866 382 900 379V530H851Z" fill="url(#dots)"/>
+  <path d="M0 0H900V530H0Z" fill="none" stroke="#b7d0ff" stroke-opacity=".15" stroke-width="2"/>
+ </g>
+</svg>

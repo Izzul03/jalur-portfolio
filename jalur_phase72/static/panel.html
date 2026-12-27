@@ -1,0 +1,28 @@
+<section id="station-atlas" class="station-atlas" aria-labelledby="map-heading">
+ <header class="map-intro"><div><span class="section-kicker"><b>03A</b> / <span data-i="mapBadge">STATIC GTFS · 26 DEC 2026</span></span><h1 id="map-heading" data-i="mapTitle">Station atlas</h1><p data-i="mapIntro">Explore the contemporary published stop coordinates and verified route geometry. Not historical operations or a street map.</p></div><a href="#pair-tools" class="map-jump" data-i="mapPairs">Published OD pairs ↓</a></header>
+ <div id="map-status" class="status" role="status"></div>
+ <div class="map-grid">
+  <article class="map-figure">
+    <form id="map-filters" class="map-filters">
+      <label class="field"><span data-i="mapRoute">Filter scheduled route</span><select id="map-route"><option value="all" data-i="all">All</option></select></label>
+      <label class="field map-search"><span data-i="mapSearch">Find stop name or ID</span><input id="map-search" type="search" autocomplete="off" maxlength="60"></label>
+      <label class="field"><span data-i="mapStop">Choose stop</span><select id="map-stop"></select></label>
+    </form>
+    <div class="map-viewport">
+      <div class="map-actions"><button type="button" id="map-out" data-i="mapZoomOut" aria-label="Zoom out">−</button><button type="button" id="map-in" data-i="mapZoomIn" aria-label="Zoom in">+</button><button type="button" id="map-reset" data-i="reset">Reset</button></div>
+      <svg id="station-map" tabindex="0" role="group" focusable="true" aria-label="Station map; arrow keys pan, plus/minus zoom and Home resets." xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="map-compass" aria-hidden="true"><span>↑</span><b>N</b></div>
+      <div class="map-scale" aria-hidden="true"><span id="map-scale-line"></span><span id="map-scale-label"></span></div>
+    </div>
+    <div class="map-legend"><span><i class="map-strict"></i><span data-i="mapStrict">Strict OD ID match</span></span><span><i class="map-unmapped"></i><span data-i="mapUnmapped">No verified OD join</span></span><span><i class="map-colocated"></i><span data-i="mapCoLocated">Co-located stop IDs</span></span><span><i class="map-geometry"></i><span data-i="mapGeometry">Verified official shape</span></span></div>
+    <p id="map-figure-note" class="map-caption"></p>
+  </article>
+  <aside class="map-detail">
+    <div class="map-coverage"><span class="eyebrow" data-i="mapPublished">PUBLISHED STOP RECORDS</span><strong id="map-count"></strong><p id="map-coverage-note"></p><div id="map-routes-list" class="map-routes-list" aria-label="Scheduled routes"></div></div>
+    <div id="map-selected"><h3 data-i="mapSelect">Select a stop</h3><p data-i="mapSelectBody">Choose a point or search by published stop name or ID. Duplicate coordinates remain separate IDs.</p></div>
+  </aside>
+ </div>
+ <div class="map-limit"><div><strong data-i="mapGuard">Coverage, not a network map.</strong><p data-i="mapGuardText">89/166 published OD IDs strictly match this static feed. Both ends account for only 37.42% of ordinary recorded OD trips. No historic geometry, route inference, OD arcs, traffic or capacity. Parent station and location type are unavailable.</p></div><div><strong data-i="mapHeldRoute">Kajang route shape withheld</strong><p data-i="mapHeldBody">The provided shape extends beyond a scheduled terminal. The verified stop coordinates remain visible; the line is not guessed.</p><p data-i="mapConflicts">29 stop and 690 stop-time extension route labels conflict. Membership uses trips and stop-time IDs, not these extension labels.</p></div></div>
+ <p class="map-source"><span data-i="mapSource">Source: Prasarana via data.gov.my · CC BY 4.0 · captured 26 Dec 2026.</span> <a href="https://developer.data.gov.my/realtime-api/gtfs-static" target="_blank" rel="noopener noreferrer" data-i="mapSourceLink">Official static GTFS catalogue ↗</a></p>
+</section>
+<span id="pair-tools" tabindex="-1" class="pair-anchor"></span>
